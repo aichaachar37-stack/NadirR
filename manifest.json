@@ -1,0 +1,24 @@
+{
+  "name": "NadirR - AI Story Visualizer",
+  "short_name": "NadirR",
+  "description": "An advanced AI-powered app that transforms any story or text prompt into realistic, coherent AI images or short cinematic videos.",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#131314",
+  "theme_color": "#1E1F20",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

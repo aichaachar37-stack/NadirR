@@ -1,0 +1,67 @@
+{
+  "$schema": "https://firebase.google.com/schemas/ai-app-generator/v1",
+  "projectInfo": {
+    "appName": "NadirR AI Story Visualizer",
+    "versionName": "1.0.0",
+    "versionCode": 1,
+    "packageId": "com.nadirr.ai.visualizer"
+  },
+  "buildSource": {
+    "type": "web",
+    "rootDirectory": "/",
+    "entryPoint": "index.html",
+    "assetDirectories": [
+      "/icons"
+    ]
+  },
+  "targetPlatform": "android",
+  "androidConfig": {
+    "minSdkVersion": 24,
+    "targetSdkVersion": 34,
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_NETWORK_STATE"
+    ],
+    "features": {
+      "googleSignIn": {
+        "strategy": "oauth-redirect",
+        "webClientId": "YOUR_FIREBASE_WEB_CLIENT_ID_FROM_GOOGLE_CLOUD_CONSOLE"
+      }
+    },
+    "firebase": {
+      "googleServicesFile": "google-services.json",
+      "performanceMonitoring": true,
+      "crashlytics": true
+    },
+    "appearance": {
+      "theme": "AppTheme.NoActionBar",
+      "orientation": "portrait",
+      "statusBarColor": "#1E1F20",
+      "icons": {
+        "launcher": {
+          "mdpi": "/icons/icon-192x192.png",
+          "hdpi": "/icons/icon-192x192.png",
+          "xhdpi": "/icons/icon-192x192.png",
+          "xxhdpi": "/icons/icon-512x512.png",
+          "xxxhdpi": "/icons/icon-512x512.png"
+        }
+      },
+      "splashScreen": {
+        "backgroundColor": "#131314",
+        "icon": "/icons/icon-512x512.png",
+        "animationDuration": 1500
+      }
+    }
+  },
+  "buildInstructions": [
+    "This configuration file instructs a hypothetical Firebase AI App Generator to wrap the existing web application into a native Android app.",
+    "1. A native Android project shell will be created with the specified 'packageId'.",
+    "2. The 'google-services.json' file must be obtained from the Firebase console and placed in the Android project's 'app' module directory.",
+    "3. The web assets will be bundled and included in the Android 'assets' folder.",
+    "4. A single Activity will be created containing a WebView that loads 'file:///android_asset/index.html'.",
+    "5. The WebView will be configured to handle Firebase authentication redirects and enable necessary web features like JavaScript and LocalStorage.",
+    "6. The AndroidManifest.xml will be populated with the specified permissions and app metadata.",
+    "7. App icons and splash screens will be configured using the provided asset paths.",
+    "8. The final output will be a signable Android App Bundle (AAB) or APK."
+  ]
+}

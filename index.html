@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- PWA and Mobile Optimizations -->
+    <meta name="theme-color" content="#1E1F20" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+
+    <title>NadirR - AI Story Visualizer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiM4OWI0ZmEiLz4KPHBhdGggZD0iTTI0LjAwMDQgMTBDMTkuNjAwNCAxMCAxNS45MjA0IDEzLjQ0IDE1LjkyMDQgMTcuOTJWMzAuMDhDMTUuOTIwNCAzMi40OCAxNi45NjA0IDM0LjY0IDE4LjgwMDQgMzYuMDhMMjQuMDAwNCAzMi44VjE4LjY0TDMwLjA4MDQgMTQuODhWMjguNzJDNDAuMDAwNCAyNS4yOCA0MC4wMDA0IDE3LjQ0IDMwLjA4MDQgMTMuOTJMMjQuMDAwNCAxMFoiIGZpbGw9IiMxMzEzMTQiLz4KPC9zdmc+Cg=="
+    />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/index.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/shepherd.js@10.0.1/dist/css/shepherd.css"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://aistudiocdn.com/@google/genai@^0.14.2",
+          "react-dom/client": "https://aistudiocdn.com/react-dom@^18.2.0/client",
+          "react": "https://aistudiocdn.com/react@^18.2.0",
+          "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+          "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+          "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+          "firebase/storage": "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+          "firebase/": "https://aistudiocdn.com/firebase@^12.3.0/",
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "shepherd.js": "https://cdn.jsdelivr.net/npm/shepherd.js@10.0.1/dist/js/shepherd.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
